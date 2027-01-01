@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" class="xh-booting">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -21,6 +21,156 @@
         // 浏览器禁用网页存储时保留默认主题。
       }
     </script>
+    <style>
+      html.xh-booting,
+      html.xh-booting body {
+        margin: 0;
+        min-height: 100%;
+        overflow: hidden;
+        background: #0d0508;
+      }
+      #xh-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        padding: 24px max(20px, env(safe-area-inset-right)) 24px max(20px, env(safe-area-inset-left));
+        color: #f6e7c8;
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background:
+          radial-gradient(circle, rgba(255, 222, 155, .58) 0 1px, transparent 1.6px),
+          radial-gradient(circle, rgba(255, 222, 155, .34) 0 1px, transparent 1.5px),
+          radial-gradient(ellipse at 50% 28%, rgba(139, 23, 42, .38) 0%, rgba(38, 11, 18, .9) 45%, #0d0508 80%);
+        background-size: 97px 97px, 149px 149px, 100% 100%;
+        background-position: 17px 31px, 71px 53px, center;
+        transition: opacity .38s ease, visibility .38s ease;
+      }
+      #xh-loading.xh-hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .xh-loading__dialog {
+        position: relative;
+        width: min(84vw, 356px);
+        box-sizing: border-box;
+        padding: 28px 26px 24px;
+        text-align: center;
+        border: 1px solid rgba(232, 184, 75, .36);
+        border-radius: 20px;
+        background: linear-gradient(155deg, rgba(57, 19, 28, .97), rgba(25, 9, 14, .99));
+        box-shadow: 0 28px 80px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 235, 184, .08);
+        animation: xh-dialog-in .38s ease-out both;
+      }
+      .xh-loading__dialog::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 18%;
+        right: 18%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(246, 211, 134, .78), transparent);
+      }
+      .xh-loading__emblem {
+        display: grid;
+        place-items: center;
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 14px;
+        border: 1px solid rgba(232, 184, 75, .56);
+        border-radius: 15px;
+        color: #f4d48d;
+        font-size: 24px;
+        line-height: 1;
+        background: linear-gradient(145deg, rgba(200, 16, 46, .5), rgba(90, 18, 30, .26));
+        box-shadow: 0 8px 22px rgba(0, 0, 0, .3), inset 0 0 18px rgba(232, 184, 75, .08);
+      }
+      .xh-loading__brand {
+        color: rgba(255, 239, 204, .9);
+        font-family: "Songti SC", "STSong", "SimSun", serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: .08em;
+      }
+      .xh-loading__spinner {
+        width: 34px;
+        height: 34px;
+        margin: 20px auto 14px;
+        box-sizing: border-box;
+        border: 2px solid rgba(232, 184, 75, .18);
+        border-top-color: #e8b84b;
+        border-right-color: rgba(232, 184, 75, .62);
+        border-radius: 50%;
+        animation: xh-spin .9s linear infinite;
+      }
+      .xh-loading__text {
+        margin: 0;
+        color: #f4d48d;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: .08em;
+      }
+      .xh-loading__sub {
+        min-height: 20px;
+        margin: 10px 0 0;
+        color: rgba(246, 231, 200, .6);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .xh-loading__bar {
+        position: relative;
+        width: 176px;
+        max-width: 100%;
+        height: 3px;
+        margin: 18px auto 0;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(232, 184, 75, .14);
+      }
+      .xh-loading__bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 46%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, transparent, rgba(244, 212, 141, .95), transparent);
+        animation: xh-shimmer 1.45s ease-in-out infinite;
+      }
+      .xh-loading__retry {
+        display: none;
+        margin: 16px auto 0;
+        padding: 8px 20px;
+        border: 1px solid rgba(232, 184, 75, .58);
+        border-radius: 999px;
+        color: #f4d48d;
+        font: inherit;
+        font-size: 13px;
+        background: rgba(200, 16, 46, .28);
+        cursor: pointer;
+      }
+      #xh-loading.is-slow .xh-loading__retry {
+        display: inline-flex;
+      }
+      @keyframes xh-spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes xh-shimmer {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(260%); }
+      }
+      @keyframes xh-dialog-in {
+        from { opacity: 0; transform: translateY(8px) scale(.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .xh-loading__dialog,
+        .xh-loading__spinner,
+        .xh-loading__bar::after { animation: none; }
+        #xh-loading { transition: none; }
+      }
+    </style>
     <meta name="description" content="星伙 · 红色文化数字馆 —— 百年征程、红色地标、英雄谱、红色家书、精神谱系与 AI 讲解员" />
     <title>星伙 · 红色文化数字馆</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C8102E'/%3E%3Cpath d='M50 20l7 18 19 2-14 13 4 19-16-10-16 10 4-19-14-13 19-2z' fill='%23E8B84B'/%3E%3C/svg%3E" />
@@ -30,5 +180,104 @@
   </head>
   <body>
     <div id="app"></div>
+    <div id="xh-loading" role="status" aria-live="polite" aria-label="数据加载中">
+      <div class="xh-loading__dialog">
+        <div class="xh-loading__emblem" aria-hidden="true">★</div>
+        <div class="xh-loading__brand">星伙 · 新中国成立 AI 记忆馆</div>
+        <div class="xh-loading__spinner" aria-hidden="true"></div>
+        <p class="xh-loading__text">数据加载中....</p>
+        <p class="xh-loading__sub" id="xh-loading-sub">正在载入数字馆内容，请稍候…</p>
+        <div class="xh-loading__bar" aria-hidden="true"></div>
+        <button class="xh-loading__retry" type="button" onclick="location.reload()">重新加载</button>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const loader = document.getElementById('xh-loading');
+        if (!loader) {
+          root.classList.remove('xh-booting');
+          return;
+        }
+        const sub = document.getElementById('xh-loading-sub');
+        const started = performance.now();
+        let pending = 0;
+        let finished = false;
+        let appSeenAt = 0;
+        let windowReady = document.readyState === 'complete';
+
+        const nativeFetch = window.fetch;
+        if (typeof nativeFetch === 'function' && !window.__xhFetchTracked) {
+          window.__xhFetchTracked = true;
+          window.fetch = function (...args) {
+            pending += 1;
+            let request;
+            try {
+              request = nativeFetch.apply(this, args);
+            } catch (error) {
+              pending = Math.max(0, pending - 1);
+              throw error;
+            }
+            return Promise.resolve(request).finally(() => {
+              pending = Math.max(0, pending - 1);
+              check();
+            });
+          };
+        }
+
+        function hasContent() {
+          const app = document.getElementById('app');
+          if (!app) return false;
+          const main = app.querySelector('main.content');
+          if (main) {
+            return main.childElementCount > 0 &&
+              (main.innerText || '').replace(/\s+/g, '').length > 20;
+          }
+          return app.childElementCount > 0 &&
+            (app.innerText || '').replace(/\s+/g, '').length > 80;
+        }
+
+        function finish() {
+          if (finished) return;
+          finished = true;
+          clearTimeout(slowTimer);
+          clearTimeout(verySlowTimer);
+          clearInterval(timer);
+          loader.classList.add('xh-hide');
+          root.classList.remove('xh-booting');
+          setTimeout(() => { loader.hidden = true; }, 420);
+          window.dispatchEvent(new CustomEvent('xh:boot-ready'));
+        }
+
+        function check() {
+          if (finished) return;
+          const now = performance.now();
+          if (!hasContent()) return;
+          if (!appSeenAt) appSeenAt = now;
+          if (pending === 0 && now - started > 450 &&
+            (windowReady || now - appSeenAt > 4500)) {
+            finish();
+          }
+        }
+
+        const slowTimer = setTimeout(() => {
+          if (finished) return;
+          loader.classList.add('is-slow');
+          if (sub) sub.textContent = '网络较慢，仍在加载，请稍候…';
+        }, 12000);
+        const verySlowTimer = setTimeout(() => {
+          if (finished) return;
+          if (sub) sub.textContent = '加载时间较长，请检查网络后重试';
+        }, 30000);
+        const timer = setInterval(check, 120);
+
+        window.addEventListener('load', () => {
+          windowReady = true;
+          check();
+        }, { once: true });
+        document.addEventListener('DOMContentLoaded', check, { once: true });
+        check();
+      })();
+    </script>
   </body>
 </html>
