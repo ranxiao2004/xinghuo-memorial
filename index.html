@@ -174,6 +174,34 @@
     <meta name="description" content="星伙 · 红色文化数字馆 —— 百年征程、红色地标、英雄谱、红色家书、精神谱系与 AI 讲解员" />
     <title>星伙 · 红色文化数字馆</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C8102E'/%3E%3Cpath d='M50 20l7 18 19 2-14 13 4 19-16-10-16 10 4-19-14-13 19-2z' fill='%23E8B84B'/%3E%3C/svg%3E" />
+    <script>
+      // 星伙 AI 讲解代理兼容：旧的 ?ai= 参数（如已失效的 workers.dev 地址）不再生效，
+      // 统一清理地址栏里的 ai 参数，并在模块脚本执行前把 localStorage 的接口地址切到新代理。
+      (() => {
+        const AI_ENDPOINT = 'https://xinghuo-ai-proxy.pages.dev/api/chat'
+        try {
+          const url = new URL(location.href)
+          let removed = false
+          for (const key of Array.from(url.searchParams.keys())) {
+            if (key.toLowerCase() === 'ai') {
+              url.searchParams.delete(key)
+              removed = true
+            }
+          }
+          if (removed) {
+            const query = url.searchParams.toString()
+            history.replaceState(history.state, '', url.pathname + (query ? '?' + query : '') + url.hash)
+          }
+        } catch {
+          // 地址栏无法改写时忽略，下面仍会强制写入接口地址。
+        }
+        try {
+          localStorage.setItem('xh_ai_endpoint', AI_ENDPOINT)
+        } catch {
+          // 浏览器禁用本地存储时保持默认行为。
+        }
+      })()
+    </script>
     <script type="module" crossorigin src="./assets/index-DeeoD8kv.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vue-DhZ2KvXO.js">
     <link rel="stylesheet" crossorigin href="./assets/index-DZIW2EkM.css">
