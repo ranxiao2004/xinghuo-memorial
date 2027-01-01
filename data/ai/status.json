@@ -1,0 +1,1 @@
+{"ok":true,"data":{"enabled":true,"model":"deepseek-v4.1-flash","connection":"untested","provider":"deepseek-v4.1-flash","tools":["search_book","search_web","random_quiz","save_favorite","add_checkin"],"quota":{"budget":5000000,"used":483077,"dayUsed":0,"remain":4516923,"percent":9.7,"exhausted":false}}}
