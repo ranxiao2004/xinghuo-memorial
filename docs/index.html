@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#14060A" />
+    <script>
+      // 刷新和同一标签页内的站内跳转沿用主题。重新打开页面时从暗红开始。
+      try {
+        const navigation = performance.getEntriesByType('navigation')[0]
+        const fromExhibit = document.referrer && new URL(document.referrer).origin === location.origin
+        const continuing = navigation?.type === 'reload' ||
+          (navigation?.type === 'navigate' && fromExhibit && !window.opener)
+        if (!continuing) {
+          sessionStorage.removeItem('xh_session_theme')
+        } else if (sessionStorage.getItem('xh_session_theme') === 'paper') {
+          document.documentElement.dataset.theme = 'paper'
+          document.querySelector('meta[name="theme-color"]').content = '#F6F3ED'
+        }
+      } catch {
+        // 浏览器禁用网页存储时保留默认主题。
+      }
+    </script>
+    <meta name="description" content="星伙 · 红色文化数字馆 —— 百年征程、红色地标、英雄谱、红色家书、精神谱系与 AI 讲解员" />
+    <title>星伙 · 红色文化数字馆</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C8102E'/%3E%3Cpath d='M50 20l7 18 19 2-14 13 4 19-16-10-16 10 4-19-14-13 19-2z' fill='%23E8B84B'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DGagdfE7.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vue-DhZ2KvXO.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DZIW2EkM.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
